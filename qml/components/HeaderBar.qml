@@ -85,7 +85,7 @@ Rectangle {
             }
             contentItem: RowLayout {
                 spacing: 6
-                alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 Image {
                     source: applicationDirUrl + "/assets/icon_import.png"
                     sourceSize.width: 14; sourceSize.height: 14
@@ -117,7 +117,7 @@ Rectangle {
             }
             contentItem: RowLayout {
                 spacing: 6
-                alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 Image {
                     source: applicationDirUrl + "/assets/icon_export.png"
                     sourceSize.width: 14; sourceSize.height: 14
