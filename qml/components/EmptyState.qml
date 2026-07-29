@@ -30,11 +30,12 @@ Rectangle {
             border.color: Theme.accentSecondary
             border.width: 2
 
-            Text {
+            Image {
                 anchors.centerIn: parent
-                text: "⚔"
-                font.pixelSize: 38
-                color: Theme.accentGold
+                source: applicationDirUrl + "/assets/dragon.png"
+                sourceSize.width: 52; sourceSize.height: 52
+                width: 52; height: 52
+                fillMode: Image.PreserveAspectFit
             }
 
             // Outer glow ring
@@ -83,7 +84,7 @@ Rectangle {
         // ── Primary CTA Button ───────────────────────────────────────────
         Button {
             id: createBtn
-            text: "⚔  Crear Personaje"
+            text: "+ Crear Personaje"
             onClicked: root.createRequested()
             Layout.alignment: Qt.AlignHCenter
             background: Rectangle {

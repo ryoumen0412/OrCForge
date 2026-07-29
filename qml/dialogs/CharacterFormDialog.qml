@@ -46,7 +46,7 @@ Dialog {
 
         Text {
             anchors.centerIn: parent
-            text: root.editingId === "" ? "⚔  Crear Nuevo Personaje" : "✏️  Editar Personaje"
+            text: root.editingId === "" ? "Crear Nuevo Personaje" : "Editar Personaje"
             color: Theme.accentGold
             font.pixelSize: Theme.fontH2
             font.bold: true
@@ -82,7 +82,7 @@ Dialog {
 
                     // Section Header
                     Text {
-                        text: "📋  Identidad"
+                        text: "Identidad"
                         color: Theme.accentGold
                         font.pixelSize: Theme.fontH3
                         font.bold: true
@@ -122,7 +122,7 @@ Dialog {
                             }
                             ComboBox {
                                 id: classCombo
-                                model: formViewModel.dndClasses
+                                model: typeof formViewModel !== "undefined" && formViewModel ? formViewModel.dndClasses : []
                                 Layout.fillWidth: true
                             }
                         }
@@ -169,7 +169,7 @@ Dialog {
 
                             Button {
                                 id: selectImgBtn
-                                text: "📁  Seleccionar Imagen"
+                                text: "Seleccionar Imagen"
                                 onClicked: fileDialog.open()
                                 background: Rectangle {
                                     implicitHeight: 30
@@ -189,7 +189,7 @@ Dialog {
 
                             Button {
                                 id: removeImgBtn
-                                text: "✕  Quitar Imagen"
+                                text: "Quitar Imagen"
                                 enabled: root.selectedImagePath !== ""
                                 onClicked: root.selectedImagePath = ""
                                 background: Rectangle {
@@ -230,7 +230,7 @@ Dialog {
 
                     // Section Header
                     Text {
-                        text: "🎯  Atributos Principales"
+                        text: "Atributos Principales"
                         color: Theme.accentGold
                         font.pixelSize: Theme.fontH3
                         font.bold: true
@@ -275,7 +275,7 @@ Dialog {
 
                                 // Modifier display
                                 Text {
-                                    property int mod: formViewModel.getModifier(statSpin.value)
+                                    property int mod: (typeof formViewModel !== "undefined" && formViewModel) ? formViewModel.getModifier(statSpin.value) : Math.floor((statSpin.value - 10) / 2)
                                     text: "(" + (mod >= 0 ? "+" : "") + mod + ")"
                                     color: mod >= 0 ? Theme.success : Theme.danger
                                     font.pixelSize: Theme.fontBody
@@ -291,7 +291,7 @@ Dialog {
                     // Random Roll Button
                     Button {
                         id: randomBtn
-                        text: "🎲  Generar Stats Aleatorios (4d6 drop lowest)"
+                        text: "Generar Stats Aleatorios (4d6 drop lowest)"
                         Layout.fillWidth: true
                         onClicked: {
                             var rolls = rosterModel.generate4d6Stats()
@@ -342,7 +342,7 @@ Dialog {
                         spacing: Theme.spacingSmall
 
                         Text {
-                            text: "🛡️  Competencias de Habilidades"
+                            text: "Competencias de Habilidades"
                             color: Theme.accentGold
                             font.pixelSize: Theme.fontH3
                             font.bold: true
@@ -364,7 +364,7 @@ Dialog {
                             }
                             contentItem: Text {
                                 text: selectAllBtn.text
-                                color: Theme.textDim
+                                color: Theme.textSecondary
                                 font.pixelSize: Theme.fontMicro
                                 font.family: Theme.bodyFontFamily
                                 horizontalAlignment: Text.AlignHCenter
@@ -374,10 +374,10 @@ Dialog {
 
                         Button {
                             id: clearAllBtn
-                            text: "Limpiar"
+                            text: "Ninguna"
                             onClicked: setAllProfs(false)
                             background: Rectangle {
-                                implicitWidth: 60; implicitHeight: 24
+                                implicitWidth: 65; implicitHeight: 24
                                 color: clearAllBtn.hovered ? Theme.buttonHover : Theme.buttonPrimary
                                 border.color: Theme.borderDark
                                 radius: Theme.radiusSmall
@@ -385,7 +385,7 @@ Dialog {
                             }
                             contentItem: Text {
                                 text: clearAllBtn.text
-                                color: Theme.textDim
+                                color: Theme.textSecondary
                                 font.pixelSize: Theme.fontMicro
                                 font.family: Theme.bodyFontFamily
                                 horizontalAlignment: Text.AlignHCenter
@@ -394,28 +394,33 @@ Dialog {
                         }
                     }
 
-                    // Skills Grid
+                    // 3-column Skills CheckBox Grid
                     GridLayout {
-                        columns: 2
+                        columns: 3
                         columnSpacing: Theme.spacingSmall
-                        rowSpacing: 2
+                        rowSpacing: Theme.spacingTiny
+                        Layout.fillWidth: true
 
                         Repeater {
-                            model: ["Athletics", "Acrobatics", "Sleight of Hand", "Stealth",
-                                    "Arcana", "History", "Investigation", "Nature", "Religion",
-                                    "Animal Handling", "Insight", "Medicine", "Perception", "Survival",
-                                    "Deception", "Intimidation", "Performance", "Persuasion"]
+                            model: [
+                                "Athletics", "Acrobatics", "Sleight of Hand", "Stealth",
+                                "Arcana", "History", "Investigation", "Nature", "Religion",
+                                "Animal Handling", "Insight", "Medicine", "Perception", "Survival",
+                                "Deception", "Intimidation", "Performance", "Persuasion"
+                            ]
 
                             CheckBox {
+                                id: profCheck
                                 text: modelData
                                 objectName: "prof_" + modelData
+                                Layout.fillWidth: true
+
                                 contentItem: Text {
-                                    text: parent.text
-                                    color: parent.checked ? Theme.accentGold : Theme.textSecondary
+                                    text: profCheck.text
+                                    color: profCheck.checked ? Theme.accentGold : Theme.textSecondary
                                     font.pixelSize: Theme.fontCaption
                                     font.family: Theme.bodyFontFamily
-                                    leftPadding: parent.indicator.width + Theme.spacingSmall
-                                    Behavior on color { ColorAnimation { duration: 150 } }
+                                    leftPadding: profCheck.indicator.width + Theme.spacingTiny
                                 }
                             }
                         }
@@ -465,7 +470,7 @@ Dialog {
 
         Button {
             id: submitBtn
-            text: root.editingId === "" ? "⚔  Crear" : "✏️  Actualizar"
+            text: root.editingId === "" ? "Crear" : "Actualizar"
             DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
             onClicked: {
                 var statsMap = {
@@ -551,7 +556,8 @@ Dialog {
         } else {
             var data = rosterModel.getCharacterData(id)
             nameField.text = data.name
-            classCombo.currentIndex = formViewModel.dndClasses.indexOf(data.characterClass)
+            var classes = (typeof formViewModel !== "undefined" && formViewModel && formViewModel.dndClasses) ? formViewModel.dndClasses : []
+            classCombo.currentIndex = classes.indexOf(data.characterClass)
             levelSpin.value = data.level
             root.selectedImagePath = data.imagePath ? data.imagePath : ""
 

@@ -12,7 +12,6 @@ int main(int argc, char* argv[]) {
     app.setApplicationName("OrCForge");
     app.setApplicationVersion("1.0.0");
     app.setOrganizationName("OrCForge Tools");
-    app.setDesktopFileName("orcforge");
 
     // Load fonts from assets/fonts
     QString appDir = QCoreApplication::applicationDirPath();

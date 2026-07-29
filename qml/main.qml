@@ -101,13 +101,13 @@ ApplicationWindow {
 
                 EmptyState {
                     anchors.fill: parent
-                    visible: rosterModel.count === 0
+                    visible: (typeof rosterModel !== "undefined" && rosterModel) ? rosterModel.count === 0 : true
                     onCreateRequested: formDialog.openForNew()
                 }
 
                 CharacterGrid {
                     anchors.fill: parent
-                    visible: rosterModel.count > 0
+                    visible: (typeof rosterModel !== "undefined" && rosterModel) ? rosterModel.count > 0 : false
                     onEditRequested: (id) => formDialog.openForEdit(id)
                     onDeleteRequested: (id) => {
                         confirmDeleteDialog.targetId = id
@@ -158,7 +158,10 @@ ApplicationWindow {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: rosterModel.count + (rosterModel.count === 1 ? " personaje" : " personajes")
+                    text: {
+                        var c = (typeof rosterModel !== "undefined" && rosterModel) ? rosterModel.count : 0
+                        return c + (c === 1 ? " personaje" : " personajes")
+                    }
                     color: Theme.textDim
                     font.pixelSize: Theme.fontCaption
                     font.family: Theme.bodyFontFamily

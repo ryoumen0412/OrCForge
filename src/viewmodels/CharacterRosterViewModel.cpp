@@ -205,6 +205,62 @@ QVariantMap CharacterRosterViewModel::calculateRoll(const QString& id, int diceR
     return res;
 }
 
+QVariantMap CharacterRosterViewModel::executeMultiRoll(const QString& id, const QString& skillOrStat, const QString& diceType, int diceCount, bool useExpertise) {
+    QVariantMap res;
+    auto optChar = m_repository.loadCharacter(id.toStdString());
+    if (!optChar.has_value()) {
+        res["error"] = "Personaje no encontrado";
+        return res;
+    }
+
+    const auto& c = *optChar;
+    std::string skillStr = skillOrStat.toStdString();
+
+    // Determine governing stat value
+    int statValue = 10;
+    if (DnD5eRules::isSkill(skillStr)) {
+        std::string baseStat = DnD5eRules::getSkillStat(skillStr);
+        statValue = c.getStat(baseStat);
+    } else if (DnD5eRules::isStat(skillStr)) {
+        statValue = c.getStat(skillStr);
+    }
+
+    // Check if character has proficiency in the skill
+    bool hasProficiency = false;
+    const auto& profs = c.getProficiencies();
+    hasProficiency = std::find(profs.begin(), profs.end(), skillStr) != profs.end();
+
+    try {
+        MultiRollResult roll = DnD5eRules::executeRoll(
+            statValue, skillStr, diceType.toStdString(), diceCount,
+            hasProficiency, c.getLevel(), c.getCharacterClass(), useExpertise
+        );
+
+        // Convert raw rolls to QVariantList
+        QVariantList rawRollsList;
+        for (int r : roll.rawRolls) {
+            rawRollsList.append(r);
+        }
+
+        res["rawRolls"] = rawRollsList;
+        res["diceSum"] = roll.diceSum;
+        res["statModifier"] = roll.statModifier;
+        res["proficiencyBonus"] = roll.proficiencyBonus;
+        res["expertiseBonus"] = roll.expertiseBonus;
+        res["total"] = roll.total;
+        res["baseStat"] = QString::fromStdString(roll.baseStat);
+        res["isSkill"] = roll.isSkill;
+        res["hasProficiency"] = roll.hasProficiency;
+        res["skillUsed"] = QString::fromStdString(roll.skillUsed);
+        res["diceType"] = QString::fromStdString(roll.diceType);
+        res["diceCount"] = roll.diceCount;
+    } catch (const std::exception& e) {
+        res["error"] = QString::fromStdString(e.what());
+    }
+
+    return res;
+}
+
 QVariantMap CharacterRosterViewModel::getCharacterData(const QString& id) {
     QVariantMap map;
     auto optChar = m_repository.loadCharacter(id.toStdString());

@@ -35,11 +35,12 @@ Dialog {
             border.color: Theme.accentSecondary
             border.width: 1
 
-            Text {
+            Image {
                 anchors.centerIn: parent
-                text: "⚔"
-                font.pixelSize: 22
-                color: Theme.accentGold
+                source: applicationDirUrl + "/assets/dragon.png"
+                sourceSize.width: 32; sourceSize.height: 32
+                width: 32; height: 32
+                fillMode: Image.PreserveAspectFit
             }
         }
 

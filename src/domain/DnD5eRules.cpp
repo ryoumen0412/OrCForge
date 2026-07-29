@@ -120,6 +120,78 @@ RollResult DnD5eRules::calculateRollTotal(
     return result;
 }
 
+int DnD5eRules::getDieSides(std::string_view diceType) {
+    if (diceType == "d4")   return 4;
+    if (diceType == "d6")   return 6;
+    if (diceType == "d8")   return 8;
+    if (diceType == "d10")  return 10;
+    if (diceType == "d20")  return 20;
+    if (diceType == "d100") return 10;  // d100 = d10 * 10
+    throw std::invalid_argument("Tipo de dado no reconocido: " + std::string(diceType));
+}
+
+MultiRollResult DnD5eRules::executeRoll(
+    int statValue,
+    std::string_view skillOrStat,
+    std::string_view diceType,
+    int diceCount,
+    bool hasProficiency,
+    int level,
+    std::string_view characterClass,
+    bool useExpertise
+) {
+    MultiRollResult result;
+    result.diceType = std::string(diceType);
+    result.diceCount = std::max(1, std::min(diceCount, 10));
+    result.skillUsed = std::string(skillOrStat);
+
+    // Determine base stat
+    if (isSkill(skillOrStat)) {
+        result.baseStat = getSkillStat(skillOrStat);
+        result.isSkill = true;
+    } else if (isStat(skillOrStat)) {
+        result.baseStat = std::string(skillOrStat);
+        result.isSkill = false;
+    } else {
+        throw std::invalid_argument("Skill/Stat no reconocido: " + std::string(skillOrStat));
+    }
+
+    // Roll the dice
+    int sides = getDieSides(diceType);
+    bool isD100 = (diceType == "d100");
+
+    thread_local std::mt19937 gen(std::random_device{}());
+    std::uniform_int_distribution<> dis(1, sides);
+
+    result.rawRolls.reserve(result.diceCount);
+    result.diceSum = 0;
+    for (int i = 0; i < result.diceCount; ++i) {
+        int roll = dis(gen);
+        if (isD100) roll *= 10;
+        result.rawRolls.push_back(roll);
+        result.diceSum += roll;
+    }
+
+    // Calculate modifiers
+    result.statModifier = getModifier(statValue);
+    result.hasProficiency = result.isSkill && hasProficiency;
+
+    if (result.hasProficiency) {
+        result.proficiencyBonus = getProficiencyBonus(level);
+    } else {
+        result.proficiencyBonus = 0;
+    }
+
+    result.expertiseBonus = 0;
+    bool isExpertiseClass = (characterClass == "Rogue" || characterClass == "Bard");
+    if (useExpertise && isExpertiseClass && result.hasProficiency) {
+        result.expertiseBonus = result.proficiencyBonus;
+    }
+
+    result.total = result.diceSum + result.statModifier + result.proficiencyBonus + result.expertiseBonus;
+    return result;
+}
+
 int DnD5eRules::generate4d6DropLowest() {
     thread_local std::mt19937 gen(std::random_device{}());
     thread_local std::uniform_int_distribution<> dis(1, 6);

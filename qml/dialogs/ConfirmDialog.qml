@@ -30,7 +30,7 @@ Dialog {
         anchors.margins: Theme.spacingBase
 
         Text {
-            text: "⚠️  " + root.title
+            text: root.title
             color: Theme.danger
             font.pixelSize: Theme.fontH2
             font.bold: true
@@ -73,7 +73,7 @@ Dialog {
 
         Button {
             id: confirmBtn
-            text: "🗑️  Confirmar"
+            text: "Confirmar"
             DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
             onClicked: {
                 root.confirmed()
@@ -87,7 +87,7 @@ Dialog {
                 Behavior on color { ColorAnimation { duration: 150 } }
             }
             contentItem: Text {
-                text: "🗑️  Confirmar"
+                text: "Confirmar"
                 color: Theme.textPrimary
                 font.bold: true
                 font.family: Theme.bodyFontFamily

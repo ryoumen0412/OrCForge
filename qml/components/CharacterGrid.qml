@@ -54,7 +54,7 @@ ScrollView {
 
                     CharacterCard {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 200
+                        Layout.preferredHeight: 215
                         onEditRequested: (id) => root.editRequested(id)
                         onDeleteRequested: (id) => root.deleteRequested(id)
                         onRollRequested: (id, name, charClass) => root.rollRequested(id, name, charClass)

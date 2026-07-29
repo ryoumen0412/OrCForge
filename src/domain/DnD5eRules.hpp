@@ -29,6 +29,25 @@ struct RollResult {
 };
 
 /**
+ * @struct MultiRollResult
+ * @brief Detailed breakdown of a multi-dice roll with modifiers and bonuses.
+ */
+struct MultiRollResult {
+    std::vector<int> rawRolls;  ///< Individual die results.
+    int diceSum{0};             ///< Sum of all individual die results.
+    int statModifier{0};        ///< Derived stat modifier.
+    int proficiencyBonus{0};    ///< Level-based proficiency bonus.
+    int expertiseBonus{0};      ///< Expertise bonus if applicable.
+    int total{0};               ///< Grand total (diceSum + modifier + proficiency + expertise).
+    std::string baseStat;       ///< Governing ability stat.
+    std::string skillUsed;      ///< Skill or stat checked.
+    std::string diceType;       ///< Dice type string (e.g. "d20").
+    int diceCount{1};           ///< Number of dice thrown.
+    bool isSkill{false};        ///< True if skill check, false if ability check.
+    bool hasProficiency{false}; ///< True if proficient.
+};
+
+/**
  * @class DnD5eRules
  * @brief Stateless utility engine executing standard D&D 5e game mechanics calculations.
  *
@@ -103,6 +122,37 @@ public:
         int statValue,
         int diceResult,
         std::string_view skillOrStat,
+        bool hasProficiency,
+        int level,
+        std::string_view characterClass,
+        bool useExpertise
+    );
+
+    /**
+     * @brief Returns the number of sides for a named dice type.
+     * @param diceType String like "d4", "d6", "d8", "d10", "d20", "d100".
+     * @return Number of sides (d100 returns 10, results are multiplied by 10 at roll time).
+     * @throws std::invalid_argument If diceType is not recognized.
+     */
+    static int getDieSides(std::string_view diceType);
+
+    /**
+     * @brief Executes a full multi-dice roll with random generation and modifier calculation.
+     * @param statValue Score of governing ability stat.
+     * @param skillOrStat Target skill or stat name.
+     * @param diceType Dice type string ("d4", "d6", "d8", "d10", "d20", "d100").
+     * @param diceCount Number of dice to roll (1-10).
+     * @param hasProficiency True if proficient.
+     * @param level Character level.
+     * @param characterClass Character class.
+     * @param useExpertise True to apply double proficiency for Rogue/Bard.
+     * @return Detailed MultiRollResult struct with individual die values.
+     */
+    static MultiRollResult executeRoll(
+        int statValue,
+        std::string_view skillOrStat,
+        std::string_view diceType,
+        int diceCount,
         bool hasProficiency,
         int level,
         std::string_view characterClass,

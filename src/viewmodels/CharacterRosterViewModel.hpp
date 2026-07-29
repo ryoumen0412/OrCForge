@@ -111,6 +111,17 @@ public:
     Q_INVOKABLE QVariantMap calculateRoll(const QString& id, int diceResult, const QString& skillOrStat, bool useExpertise);
 
     /**
+     * @brief Executes a multi-dice roll with random generation for a character.
+     * @param id Character UUID string.
+     * @param skillOrStat Name of skill or stat checked.
+     * @param diceType Dice type string ("d4", "d6", "d8", "d10", "d20", "d100").
+     * @param diceCount Number of dice to roll (1-10).
+     * @param useExpertise Apply double proficiency for Rogue/Bard expertise skills.
+     * @return QVariantMap containing detailed roll breakdown (rawRolls, diceSum, total, modifiers, etc.).
+     */
+    Q_INVOKABLE QVariantMap executeMultiRoll(const QString& id, const QString& skillOrStat, const QString& diceType, int diceCount, bool useExpertise);
+
+    /**
      * @brief Fetches character details as a QVariantMap for populating edit form dialogs.
      * @param id Character UUID string.
      * @return QVariantMap of character attributes.

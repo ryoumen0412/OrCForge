@@ -87,9 +87,15 @@ Rectangle {
                     clip: true
 
                     Image {
+                        id: avatarImage
                         anchors.fill: parent
-                        source: model.imagePath ? model.imagePath : QUrl.fromLocalFile(applicationDirPath + "/assets/pfp_placeholder.png")
+                        source: (model.imagePath && model.imagePath !== "") ? model.imagePath : (applicationDirUrl + "/assets/pfp_placeholder.png")
                         fillMode: Image.PreserveAspectCrop
+                        onStatusChanged: {
+                            if (status === Image.Error && source !== (applicationDirUrl + "/assets/pfp_placeholder.png")) {
+                                source = applicationDirUrl + "/assets/pfp_placeholder.png"
+                            }
+                        }
                     }
                 }
             }
@@ -103,7 +109,7 @@ Rectangle {
                 // Name + Action Icons Row
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: Theme.spacingSmall
+                    spacing: 6
 
                     Text {
                         text: model.name
@@ -118,54 +124,67 @@ Rectangle {
                     // Action icon buttons
                     Button {
                         id: editBtn
-                        Layout.preferredWidth: 26; Layout.preferredHeight: 26
+                        Layout.preferredWidth: 36; Layout.preferredHeight: 36
                         onClicked: root.editRequested(model.id)
+                        ToolTip.visible: editBtn.hovered
+                        ToolTip.text: "Editar Personaje"
                         background: Rectangle {
-                            color: editBtn.hovered ? Theme.buttonHover : "transparent"
+                            color: editBtn.hovered ? Theme.buttonHover : Qt.rgba(0.15, 0.13, 0.11, 0.60)
+                            border.color: editBtn.hovered ? Theme.accentGold : Theme.borderDark
+                            border.width: 1
                             radius: Theme.radiusSmall
                             Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on border.color { ColorAnimation { duration: 150 } }
                         }
                         contentItem: Image {
                             source: applicationDirUrl + "/assets/icon_edit.png"
-                            sourceSize.width: 16; sourceSize.height: 16
+                            sourceSize.width: 20; sourceSize.height: 20
                             fillMode: Image.PreserveAspectFit
                             opacity: editBtn.hovered ? 1.0 : 0.85
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
 
                     Button {
                         id: viewBtn
-                        Layout.preferredWidth: 26; Layout.preferredHeight: 26
+                        Layout.preferredWidth: 36; Layout.preferredHeight: 36
+                        onClicked: root.editRequested(model.id)
+                        ToolTip.visible: viewBtn.hovered
+                        ToolTip.text: "Ver Personaje"
                         background: Rectangle {
-                            color: viewBtn.hovered ? Theme.buttonHover : "transparent"
+                            color: viewBtn.hovered ? Theme.buttonHover : Qt.rgba(0.15, 0.13, 0.11, 0.60)
+                            border.color: viewBtn.hovered ? Theme.accentGold : Theme.borderDark
+                            border.width: 1
                             radius: Theme.radiusSmall
                             Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on border.color { ColorAnimation { duration: 150 } }
                         }
                         contentItem: Image {
                             source: applicationDirUrl + "/assets/icon_view.png"
-                            sourceSize.width: 16; sourceSize.height: 16
+                            sourceSize.width: 20; sourceSize.height: 20
                             fillMode: Image.PreserveAspectFit
                             opacity: viewBtn.hovered ? 1.0 : 0.85
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
 
                     Button {
                         id: deleteBtn
-                        Layout.preferredWidth: 26; Layout.preferredHeight: 26
+                        Layout.preferredWidth: 36; Layout.preferredHeight: 36
                         onClicked: root.deleteRequested(model.id)
+                        ToolTip.visible: deleteBtn.hovered
+                        ToolTip.text: "Eliminar Personaje"
                         background: Rectangle {
-                            color: deleteBtn.hovered ? Qt.rgba(0.90, 0.33, 0.29, 0.20) : "transparent"
+                            color: deleteBtn.hovered ? Qt.rgba(0.90, 0.33, 0.29, 0.30) : Qt.rgba(0.90, 0.33, 0.29, 0.15)
+                            border.color: deleteBtn.hovered ? Theme.danger : Qt.rgba(0.90, 0.33, 0.29, 0.50)
+                            border.width: 1
                             radius: Theme.radiusSmall
                             Behavior on color { ColorAnimation { duration: 150 } }
+                            Behavior on border.color { ColorAnimation { duration: 150 } }
                         }
                         contentItem: Image {
                             source: applicationDirUrl + "/assets/icon_delete.png"
-                            sourceSize.width: 16; sourceSize.height: 16
+                            sourceSize.width: 20; sourceSize.height: 20
                             fillMode: Image.PreserveAspectFit
                             opacity: deleteBtn.hovered ? 1.0 : 0.85
-                            Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
                 }
