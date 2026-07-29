@@ -76,26 +76,35 @@ Rectangle {
             onClicked: root.importRequested()
             Layout.alignment: Qt.AlignVCenter
             background: Rectangle {
-                implicitWidth: 110; implicitHeight: 34
-                color: importBtn.hovered ? Theme.buttonHover : Theme.buttonPrimary
-                border.color: importBtn.hovered ? Theme.borderLight : Theme.borderDark
+                implicitWidth: 120; implicitHeight: 38
+                color: importBtn.hovered ? Theme.buttonCtaHover : Theme.buttonCta
+                border.color: importBtn.hovered ? Theme.accentGold : Theme.accentSecondary
+                border.width: 1.5
                 radius: Theme.radiusSmall
                 Behavior on color { ColorAnimation { duration: 150 } }
                 Behavior on border.color { ColorAnimation { duration: 150 } }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: Theme.accentGlow
+                    visible: importBtn.hovered
+                }
             }
             contentItem: RowLayout {
                 spacing: 6
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 Image {
                     source: applicationDirUrl + "/assets/icon_import.png"
-                    sourceSize.width: 14; sourceSize.height: 14
+                    sourceSize.width: 15; sourceSize.height: 15
                     fillMode: Image.PreserveAspectFit
-                    opacity: importBtn.hovered ? 1.0 : 0.8
+                    opacity: 1.0
                 }
                 Text {
                     text: importBtn.text
-                    color: Theme.textSecondary
+                    color: Theme.accentGold
                     font.pixelSize: Theme.fontBody
+                    font.bold: true
                     font.family: Theme.bodyFontFamily
                 }
             }
@@ -108,26 +117,35 @@ Rectangle {
             onClicked: root.exportRequested()
             Layout.alignment: Qt.AlignVCenter
             background: Rectangle {
-                implicitWidth: 110; implicitHeight: 34
-                color: exportBtn.hovered ? Theme.buttonHover : Theme.buttonPrimary
-                border.color: exportBtn.hovered ? Theme.borderLight : Theme.borderDark
+                implicitWidth: 120; implicitHeight: 38
+                color: exportBtn.hovered ? Theme.buttonCtaHover : Theme.buttonCta
+                border.color: exportBtn.hovered ? Theme.accentGold : Theme.accentSecondary
+                border.width: 1.5
                 radius: Theme.radiusSmall
                 Behavior on color { ColorAnimation { duration: 150 } }
                 Behavior on border.color { ColorAnimation { duration: 150 } }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: Theme.accentGlow
+                    visible: exportBtn.hovered
+                }
             }
             contentItem: RowLayout {
                 spacing: 6
                 Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
                 Image {
                     source: applicationDirUrl + "/assets/icon_export.png"
-                    sourceSize.width: 14; sourceSize.height: 14
+                    sourceSize.width: 15; sourceSize.height: 15
                     fillMode: Image.PreserveAspectFit
-                    opacity: exportBtn.hovered ? 1.0 : 0.8
+                    opacity: 1.0
                 }
                 Text {
                     text: exportBtn.text
-                    color: Theme.textSecondary
+                    color: Theme.accentGold
                     font.pixelSize: Theme.fontBody
+                    font.bold: true
                     font.family: Theme.bodyFontFamily
                 }
             }
@@ -139,17 +157,26 @@ Rectangle {
             onClicked: root.reloadRequested()
             Layout.alignment: Qt.AlignVCenter
             background: Rectangle {
-                implicitWidth: 36; implicitHeight: 34
-                color: reloadBtn.hovered ? Theme.buttonHover : Theme.buttonPrimary
-                border.color: reloadBtn.hovered ? Theme.borderLight : Theme.borderDark
+                implicitWidth: 38; implicitHeight: 38
+                color: reloadBtn.hovered ? Theme.buttonCtaHover : Theme.buttonCta
+                border.color: reloadBtn.hovered ? Theme.accentGold : Theme.accentSecondary
+                border.width: 1.5
                 radius: Theme.radiusSmall
                 Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on border.color { ColorAnimation { duration: 150 } }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: Theme.accentGlow
+                    visible: reloadBtn.hovered
+                }
             }
             contentItem: Image {
                 source: applicationDirUrl + "/assets/icon_reload.png"
                 sourceSize.width: 16; sourceSize.height: 16
                 fillMode: Image.PreserveAspectFit
-                opacity: reloadBtn.hovered ? 1.0 : 0.7
+                opacity: 1.0
                 Behavior on opacity { NumberAnimation { duration: 150 } }
             }
         }

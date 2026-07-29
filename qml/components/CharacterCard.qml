@@ -129,7 +129,7 @@ Rectangle {
                             source: applicationDirUrl + "/assets/icon_edit.png"
                             sourceSize.width: 16; sourceSize.height: 16
                             fillMode: Image.PreserveAspectFit
-                            opacity: editBtn.hovered ? 1.0 : 0.6
+                            opacity: editBtn.hovered ? 1.0 : 0.85
                             Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
@@ -146,7 +146,7 @@ Rectangle {
                             source: applicationDirUrl + "/assets/icon_view.png"
                             sourceSize.width: 16; sourceSize.height: 16
                             fillMode: Image.PreserveAspectFit
-                            opacity: viewBtn.hovered ? 1.0 : 0.6
+                            opacity: viewBtn.hovered ? 1.0 : 0.85
                             Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
@@ -164,7 +164,7 @@ Rectangle {
                             source: applicationDirUrl + "/assets/icon_delete.png"
                             sourceSize.width: 16; sourceSize.height: 16
                             fillMode: Image.PreserveAspectFit
-                            opacity: deleteBtn.hovered ? 1.0 : 0.6
+                            opacity: deleteBtn.hovered ? 1.0 : 0.85
                             Behavior on opacity { NumberAnimation { duration: 150 } }
                         }
                     }
