@@ -21,28 +21,38 @@ No programming experience is required to install and use OrCForge.
 ### Linux Setup
 
 #### Option A: Running Pre-built AppImage / Binary
+
 1. Download `OrCForge-Linux.AppImage` (or the executable binary).
+
 2. Open a terminal in the target directory and run:
+
    ```bash
    chmod +x OrCForge-Linux.AppImage
    ./OrCForge-Linux.AppImage
    ```
 
 #### Option B: Installing Dependencies (Ubuntu / Debian / Arch / Fedora)
+
 If running directly from source dependencies on Linux, install Qt 6 runtime libraries:
 
 - **Ubuntu / Debian**:
+
   ```bash
   sudo apt update && sudo apt install qt6-base-dev qt6-declarative-dev libsqlite3-dev
   ```
+
 - **Arch Linux**:
+
   ```bash
   sudo pacman -S qt6-base qt6-declarative sqlite
   ```
+
 - **Fedora**:
+
   ```bash
   sudo dnf install qt6-qtbase-devel qt6-qtdeclarative-devel sqlite-devel
   ```
+
 Then execute `./OrCForge` directly.
 
 ---
@@ -62,10 +72,10 @@ OrCForge is implemented in **C++20** and **Qt 6 (QML)**, adhering to a decoupled
 
 ### Architecture Overview
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                    QML User Interface                   │
-│   (main.qml, CharacterGrid, CharacterCard, Dialogs)    │
+│   (main.qml, CharacterGrid, CharacterCard, Dialogs)     │
 └────────────────────────────┬────────────────────────────┘
                              │ QML Property Bindings / Slots
 ┌────────────────────────────▼────────────────────────────┐
@@ -76,7 +86,7 @@ OrCForge is implemented in **C++20** and **Qt 6 (QML)**, adhering to a decoupled
 ┌──────────────▼─────────────┐┌─────────────▼─────────────┐
 │     Persistence Layer      ││       Domain Layer        │
 │    (SQLiteRepository,      ││   (Character entity,      │
-│    Base64JsonExporter)     ││    DnD5eRules engine)    │
+│    Base64JsonExporter)     ││    DnD5eRules engine)     │
 └────────────────────────────┘└───────────────────────────┘
 ```
 
@@ -101,21 +111,25 @@ OrCForge is implemented in **C++20** and **Qt 6 (QML)**, adhering to a decoupled
 ### Building from Source
 
 #### 1. Configure CMake
+
 ```bash
 cmake -B build -DBUILD_TESTS=ON
 ```
 
 #### 2. Compile
+
 ```bash
 cmake --build build -j$(nproc)
 ```
 
 #### 3. Execute Application
+
 ```bash
 ./build/OrCForge
 ```
 
 #### 4. Execute Test Suite
+
 ```bash
 ./build/tests/OrCForgeTests
 ```
