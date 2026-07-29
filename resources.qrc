@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/main.qml</file>
+        <file>qml/Theme.qml</file>
+        <file>qml/qmldir</file>
+        <file>qml/components/HeaderBar.qml</file>
+        <file>qml/components/CharacterGrid.qml</file>
+        <file>qml/components/CharacterCard.qml</file>
+        <file>qml/components/EmptyState.qml</file>
+        <file>qml/components/RollCalculatorModal.qml</file>
+        <file>qml/dialogs/CharacterFormDialog.qml</file>
+        <file>qml/dialogs/AboutDialog.qml</file>
+        <file>qml/dialogs/ConfirmDialog.qml</file>
+    </qresource>
+</RCC>
