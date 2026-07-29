@@ -16,8 +16,8 @@ Dialog {
     title: editingId === "" ? "Crear Nuevo Personaje" : "Editar Personaje"
     modal: true
     anchors.centerIn: parent
-    width: 620
-    height: 760
+    width: parent ? Math.min(640, Math.max(360, parent.width - 40)) : 640
+    height: parent ? Math.min(760, Math.max(400, parent.height - 40)) : 760
 
     property string editingId: ""
     property string selectedImagePath: ""
@@ -56,10 +56,12 @@ Dialog {
 
     // ── Content ──────────────────────────────────────────────────────────
     contentItem: ScrollView {
+        id: formScrollView
         clip: true
+        ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
         ColumnLayout {
-            width: root.width - 60
+            width: formScrollView.availableWidth > 0 ? formScrollView.availableWidth : (root.width - 60)
             spacing: Theme.spacingBase
 
             // ═══════════════════════════════════════════════════════════════

@@ -15,8 +15,8 @@ Dialog {
     title: "Tirada de Dado - " + characterName
     modal: true
     anchors.centerIn: parent
-    width: 440
-    height: 520
+    width: parent ? Math.min(460, Math.max(320, parent.width - 40)) : 460
+    height: parent ? Math.min(540, Math.max(360, parent.height - 40)) : 540
 
     property string characterId: ""
     property string characterName: ""

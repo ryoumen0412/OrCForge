@@ -12,8 +12,8 @@ Dialog {
     title: "Acerca de OrCForge"
     modal: true
     anchors.centerIn: parent
-    width: 420
-    height: 380
+    width: parent ? Math.min(440, Math.max(320, parent.width - 40)) : 440
+    height: parent ? Math.min(420, Math.max(300, parent.height - 40)) : 420
 
     background: Rectangle {
         color: Theme.cardBackgroundSolid
